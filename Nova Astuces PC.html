@@ -1,0 +1,1393 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Astuces PC - L'Expertise Tech</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --bg:#050508;
+    --card:#0f111a;
+    --card-hover:#151824;
+    --border:#1f2230;
+    --accent:#8b5cf6;
+    --accent-hover:#7c3aed;
+    --discord:#5865F2;
+    --green:#10b981;
+    --gold:#fbbf24;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+button,input { font:inherit; }
+
+/* LOADER */
+#loader {
+    position:fixed;
+    inset:0;
+    background:var(--bg);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    transition:opacity .6s;
+}
+
+.loader-logo {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:25px;
+}
+
+.loader-bar {
+    width:200px;
+    height:3px;
+    background:var(--border);
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.loader-fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--accent),var(--green));
+    animation:load 1.5s forwards;
+}
+
+@keyframes load { to {width:100%;} }
+
+/* LOGO */
+.logo-icon {
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#a78bfa,#7c3aed);
+    color:#050508;
+    font-size:26px;
+    font-weight:900;
+    box-shadow:0 4px 15px #7c3aed66;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    text-decoration:none;
+}
+
+.logo-text {
+    display:flex;
+    flex-direction:column;
+}
+
+.logo-text span:first-child {
+    color:white;
+    font-size:24px;
+    font-weight:800;
+    line-height:1.1;
+}
+
+.logo-text span:last-child {
+    color:var(--accent);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* NEIGE */
+#snow-canvas {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:10;
+}
+
+/* NAVIGATION */
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:#050508dd;
+    backdrop-filter:blur(16px);
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--border);
+}
+
+.nav-links {
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.nav-links a,
+.nav-links button {
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:none;
+    border:0;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links button:hover {
+    color:white;
+}
+
+.btn-discord {
+    background:#5865f222 !important;
+    color:var(--discord) !important;
+    padding:9px 16px;
+    border-radius:8px;
+    border:1px solid #5865f255 !important;
+}
+
+.btn-login {
+    background:white !important;
+    color:#050508 !important;
+    padding:9px 20px;
+    border-radius:8px;
+    font-weight:700 !important;
+}
+
+/* AUTHENTIFICATION */
+.auth-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    background:#000d;
+    backdrop-filter:blur(12px);
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.auth-overlay.open { display:flex; }
+
+.auth-box {
+    width:100%;
+    max-width:430px;
+    background:#0f111a;
+    border:1px solid #30264b;
+    border-radius:22px;
+    padding:32px;
+    box-shadow:0 20px 80px #8b5cf633;
+    position:relative;
+}
+
+.auth-close {
+    position:absolute;
+    top:14px;
+    right:18px;
+    color:var(--muted);
+    background:none;
+    border:0;
+    font-size:25px;
+    cursor:pointer;
+}
+
+.auth-box h2 {
+    font-size:26px;
+    margin:18px 0 8px;
+}
+
+.auth-subtitle {
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.auth-box input {
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #292d3d;
+    background:#080910;
+    color:white;
+    outline:none;
+}
+
+.auth-box input:focus { border-color:var(--accent); }
+
+.auth-submit {
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:0;
+    border-radius:10px;
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.auth-submit:hover { background:var(--accent-hover); }
+.auth-submit:disabled { opacity:.6; cursor:wait; }
+
+.auth-switch {
+    margin-top:20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.auth-switch button {
+    background:none;
+    border:0;
+    color:#a78bfa;
+    cursor:pointer;
+    font-weight:700;
+}
+
+#authMessage {
+    margin-top:14px;
+    font-size:13px;
+    color:#a78bfa;
+    overflow-wrap:anywhere;
+}
+
+#authMessage.error { color:#f87171; }
+#authMessage.success { color:#34d399; }
+
+/* PAGES */
+.page {
+    display:none;
+    min-height:80vh;
+    animation:fadeIn .4s ease;
+}
+
+.page.active { display:block; }
+
+@keyframes fadeIn {
+    from {opacity:0;transform:translateY(10px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+/* ACCUEIL */
+.hero {
+    text-align:center;
+    padding:100px 20px 60px;
+    background:radial-gradient(circle at 50% 0%,#8b5cf626,transparent 70%);
+    position:relative;
+    z-index:2;
+}
+
+.hero h1 {
+    font-size:46px;
+    font-weight:800;
+    margin-bottom:25px;
+    letter-spacing:-1.5px;
+}
+
+.hero h1 span {
+    color:transparent;
+    background:linear-gradient(90deg,#a78bfa,#60a5fa);
+    background-clip:text;
+    -webkit-background-clip:text;
+}
+
+.hero p {
+    color:var(--muted);
+    font-size:18px;
+    max-width:650px;
+    margin:0 auto 40px;
+}
+
+.search-box {
+    display:flex;
+    max-width:600px;
+    margin:auto;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:6px;
+}
+
+.search-box input {
+    flex:1;
+    min-width:0;
+    padding:15px 20px;
+    border:0;
+    background:transparent;
+    color:white;
+    outline:none;
+}
+
+.search-box button {
+    background:var(--accent);
+    color:white;
+    border:0;
+    padding:0 25px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* TITRES */
+.page-header {
+    text-align:center;
+    padding:60px 20px 35px;
+}
+
+.page-header h1 {
+    font-size:42px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.page-header h1 span { color:var(--accent); }
+
+.page-header p {
+    color:var(--muted);
+    font-size:17px;
+}
+
+/* ARTICLES */
+.articles-section {
+    max-width:1200px;
+    margin:20px auto 60px;
+    padding:0 20px;
+    position:relative;
+    z-index:2;
+}
+
+.section-header {
+    border-bottom:1px solid var(--border);
+    padding-bottom:15px;
+    margin-bottom:30px;
+}
+
+.section-title {
+    font-size:22px;
+    font-weight:700;
+}
+
+.section-title i { color:var(--gold); }
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.article-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:30px;
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+}
+
+.article-card:hover {
+    background:var(--card-hover);
+    transform:translateY(-7px);
+    border-color:#8b5cf666;
+}
+
+.card-icon {
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.icon-clean {background:#10b98120;color:#10b981;}
+.icon-perf {background:#ef444420;color:#ef4444;}
+.icon-nova {background:#8b5cf620;color:#8b5cf6;}
+
+.tag {
+    font-size:12px;
+    font-weight:700;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.article-card h3 {
+    font-size:21px;
+    margin-bottom:12px;
+}
+
+.article-card p {
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:20px;
+    flex-grow:1;
+}
+
+.read-more {
+    color:var(--accent);
+    font-weight:700;
+    text-decoration:none;
+}
+
+/* LOGICIELS */
+.category-tabs {
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+    padding:0 20px;
+}
+
+.tab-btn {
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.tab-btn.active {
+    background:var(--accent);
+    color:white;
+    border-color:var(--accent);
+}
+
+.soft-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:20px;
+    max-width:1200px;
+    margin:0 auto 80px;
+    padding:0 20px;
+}
+
+.soft-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    transition:.3s;
+}
+
+.soft-card:hover {
+    border-color:var(--accent);
+    transform:translateY(-5px);
+}
+
+.soft-header {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:15px;
+}
+
+.soft-icon {
+    width:48px;
+    height:48px;
+    border-radius:12px;
+    background:#ffffff0d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+    color:var(--accent);
+}
+
+.soft-title {font-weight:700;font-size:17px;}
+.soft-desc {color:var(--muted);font-size:14px;margin-bottom:20px;flex-grow:1;}
+
+.soft-footer {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    border-top:1px solid var(--border);
+    padding-top:15px;
+}
+
+.stars {color:var(--gold);font-size:12px;}
+
+.btn-download {
+    background:#8b5cf620;
+    color:#a78bfa;
+    border:1px solid #8b5cf655;
+    padding:8px 13px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+/* TUTORIELS */
+.tuto-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:25px;
+    max-width:1200px;
+    margin:0 auto 80px;
+    padding:0 20px;
+}
+
+.tuto-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.tuto-card:hover {
+    transform:translateY(-5px);
+    border-color:var(--gold);
+}
+
+.tuto-img {
+    height:150px;
+    background:linear-gradient(135deg,#8b5cf633,#5865f222);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    color:#ffffff55;
+}
+
+.tuto-content {padding:24px;}
+.tuto-tag {color:var(--green);font-size:12px;font-weight:700;text-transform:uppercase;}
+.tuto-content h3 {margin:10px 0;}
+.tuto-content p {color:var(--muted);font-size:14px;margin-bottom:15px;}
+.tuto-link {color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;}
+
+/* DISCORD */
+.discord-banner {
+    max-width:1200px;
+    margin:0 auto 80px;
+    padding:0 20px;
+    position:relative;
+    z-index:2;
+}
+
+.discord-content {
+    background:linear-gradient(135deg,#5865f226,#5865f20d);
+    border:1px solid #5865f255;
+    border-radius:20px;
+    padding:40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+
+.discord-text h2 {font-size:26px;margin-bottom:10px;}
+.discord-text p {color:var(--muted);max-width:550px;}
+
+.btn-join {
+    background:var(--discord);
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    border-radius:12px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+/* FOOTER */
+footer {
+    border-top:1px solid var(--border);
+    padding:50px 20px;
+    position:relative;
+    z-index:2;
+}
+
+.footer-content {
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+}
+
+.footer-links {display:flex;gap:25px;flex-wrap:wrap;}
+.footer-links a {color:var(--muted);text-decoration:none;font-size:14px;}
+.footer-text {color:var(--muted);font-size:13px;text-align:center;}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+    nav {flex-direction:column;gap:15px;padding:15px;}
+    .nav-links {gap:12px;flex-wrap:wrap;justify-content:center;}
+    .hero {padding-top:65px;}
+    .hero h1 {font-size:32px;}
+    .hero p {font-size:15px;}
+    .discord-content {flex-direction:column;text-align:center;}
+    .btn-join {white-space:normal;}
+    .page-header h1 {font-size:32px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+    <div class="loader-logo"><div class="logo-icon">N</div> Nova Astuces PC</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<canvas id="snow-canvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#" class="logo" onclick="showPage('accueil');return false;">
+        <div class="logo-icon">N</div>
+        <div class="logo-text">
+            <span>Nova</span>
+            <span>Astuces PC</span>
+        </div>
+    </a>
+
+    <div class="nav-links">
+        <button onclick="showPage('accueil')"><i class="fa-solid fa-house"></i> Accueil</button>
+        <button onclick="showPage('logiciels')"><i class="fa-solid fa-laptop-code"></i> Logiciels</button>
+        <button onclick="showPage('tutoriels')"><i class="fa-solid fa-graduation-cap"></i> Tutoriels</button>
+        <a href="https://discord.gg/9ZK3MFvuC6" target="_blank" rel="noopener" class="btn-discord">
+            <i class="fa-brands fa-discord"></i> Discord
+        </a>
+        <button class="btn-login" id="authButton" onclick="openAuth()">
+            <i class="fa-solid fa-user"></i> Se connecter
+        </button>
+    </div>
+</nav>
+
+<!-- FENÊTRE AUTHENTIFICATION -->
+<div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+        <button class="auth-close" onclick="closeAuth()">×</button>
+        <div class="logo-icon">N</div>
+
+        <h2 id="authTitle">Bienvenue sur NOVA</h2>
+        <p class="auth-subtitle" id="authSubtitle">Connecte-toi à ton compte NOVA.</p>
+
+        <form id="authForm">
+            <input id="authEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+            <input id="authPassword" type="password" placeholder="Mot de passe" autocomplete="current-password" minlength="6" required>
+            <button class="auth-submit" id="authSubmit" type="submit">Se connecter</button>
+        </form>
+
+        <p class="auth-switch" id="authSwitch">
+            Pas encore de compte ?
+            <button type="button" onclick="setAuthMode('signup')">Créer un compte</button>
+        </p>
+
+        <p id="authMessage" role="status"></p>
+    </div>
+</div>
+
+<!-- ACCUEIL -->
+<main>
+<section id="page-accueil" class="page active">
+    <div class="hero">
+        <h1>L'expertise tech, <span>simplement.</span></h1>
+        <p>Découvrez les meilleurs logiciels et les astuces d'experts pour optimiser votre ordinateur. Offrez-lui une seconde jeunesse avec nos guides exclusifs.</p>
+
+        <div class="search-box">
+            <input id="homeSearch" type="text" placeholder="Rechercher un logiciel, une astuce...">
+            <button onclick="searchSoftware()"><i class="fa-solid fa-magnifying-glass"></i> Rechercher</button>
+        </div>
+    </div>
+
+    <section class="articles-section">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-gift"></i> Nos meilleurs articles</h2>
+        </div>
+
+        <div class="grid">
+            <article class="article-card">
+                <div class="card-icon icon-clean"><i class="fa-solid fa-broom"></i></div>
+                <span class="tag">Nettoyage</span>
+                <h3>Les meilleurs logiciels pour nettoyer son PC</h3>
+                <p>Découvrez des outils efficaces pour libérer de l'espace et accélérer Windows.</p>
+                <a href="#" class="read-more">Lire l'article <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+
+            <article class="article-card">
+                <div class="card-icon icon-perf"><i class="fa-solid fa-rocket"></i></div>
+                <span class="tag">Performance</span>
+                <h3>Comment améliorer les performances de son PC</h3>
+                <p>Des astuces simples pour libérer de la mémoire et rendre votre PC plus réactif.</p>
+                <a href="#" class="read-more">Lire l'article <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+
+            <article class="article-card">
+                <div class="card-icon icon-nova"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <span class="tag">Nova Control</span>
+                <h3>Découvrez Nova Control</h3>
+                <p>Notre futur logiciel : interface premium, outils de nettoyage et surveillance système.</p>
+                <a href="#" class="read-more">En savoir plus <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+        </div>
+    </section>
+</section>
+
+<!-- LOGICIELS -->
+<section id="page-logiciels" class="page">
+    <div class="page-header">
+        <h1>Le meilleur des <span>Logiciels</span></h1>
+        <p>Une sélection d'outils pour votre ordinateur, classés par catégories.</p>
+    </div>
+
+    <div class="category-tabs">
+        <button class="tab-btn active" onclick="filterSoft('all',this)">Tous</button>
+        <button class="tab-btn" onclick="filterSoft('nova',this)">Logiciels Nova</button>
+        <button class="tab-btn" onclick="filterSoft('clean',this)">Nettoyage</button>
+        <button class="tab-btn" onclick="filterSoft('secu',this)">Sécurité</button>
+        <button class="tab-btn" onclick="filterSoft('perf',this)">Performance</button>
+    </div>
+
+    <div class="soft-grid" id="soft-grid">
+
+        <article class="soft-card" data-category="nova">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="soft-title">Nova Control</div></div>
+            <p class="soft-desc">Notre gestionnaire de PC : interface premium, optimisation, nettoyage et monitoring.</p>
+            <div class="soft-footer"><span class="stars">En développement</span><span class="btn-download">Bientôt</span></div>
+        </article>
+
+        <article class="soft-card" data-category="nova">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-microphone"></i></div><div class="soft-title">Nova Voices</div></div>
+            <p class="soft-desc">Un logiciel pour modifier sa voix sur Discord, en jeu ou en stream.</p>
+            <div class="soft-footer"><span class="stars">Projet Nova</span><span class="btn-download">Bientôt</span></div>
+        </article>
+
+        <article class="soft-card" data-category="nova">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-video"></i></div><div class="soft-title">Nova Recorder</div></div>
+            <p class="soft-desc">Enregistrez votre écran et vos sessions de jeu.</p>
+            <div class="soft-footer"><span class="stars">Bêta fermée</span><span class="btn-download">Bientôt</span></div>
+        </article>
+
+        <article class="soft-card" data-category="nova">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-gamepad"></i></div><div class="soft-title">Nova Game Booster</div></div>
+            <p class="soft-desc">Des outils pour optimiser Windows pour le gaming.</p>
+            <div class="soft-footer"><span class="stars">Projet Nova</span><span class="btn-download">Bientôt</span></div>
+        </article>
+
+        <article class="soft-card" data-category="clean">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-broom"></i></div><div class="soft-title">CCleaner</div></div>
+            <p class="soft-desc">Nettoyage de fichiers temporaires et gestion de la confidentialité.</p>
+            <div class="soft-footer"><span class="stars">Nettoyage</span><a class="btn-download" href="https://www.ccleaner.com/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="clean">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div><div class="soft-title">BleachBit</div></div>
+            <p class="soft-desc">Un nettoyeur open-source pour libérer de l'espace disque.</p>
+            <div class="soft-footer"><span class="stars">Nettoyage</span><a class="btn-download" href="https://www.bleachbit.org/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="clean">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-hard-drive"></i></div><div class="soft-title">TreeSize Free</div></div>
+            <p class="soft-desc">Visualisez l'espace utilisé sur vos disques.</p>
+            <div class="soft-footer"><span class="stars">Nettoyage</span><a class="btn-download" href="https://www.jam-software.com/treesize_free" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="clean">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-chart-pie"></i></div><div class="soft-title">WinDirStat</div></div>
+            <p class="soft-desc">Analysez visuellement les fichiers qui occupent votre disque.</p>
+            <div class="soft-footer"><span class="stars">Nettoyage</span><a class="btn-download" href="https://windirstat.net/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="clean">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-bug-slash"></i></div><div class="soft-title">AdwCleaner</div></div>
+            <p class="soft-desc">Supprimez les logiciels publicitaires et programmes indésirables.</p>
+            <div class="soft-footer"><span class="stars">Nettoyage</span><a class="btn-download" href="https://www.malwarebytes.com/adwcleaner" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="secu">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-shield-virus"></i></div><div class="soft-title">Malwarebytes</div></div>
+            <p class="soft-desc">Analysez votre PC pour rechercher les logiciels malveillants.</p>
+            <div class="soft-footer"><span class="stars">Sécurité</span><a class="btn-download" href="https://www.malwarebytes.com/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="secu">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-lock"></i></div><div class="soft-title">Bitdefender</div></div>
+            <p class="soft-desc">Une solution de sécurité pour protéger votre ordinateur.</p>
+            <div class="soft-footer"><span class="stars">Sécurité</span><a class="btn-download" href="https://www.bitdefender.com/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="secu">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-key"></i></div><div class="soft-title">KeePass</div></div>
+            <p class="soft-desc">Un gestionnaire de mots de passe open-source.</p>
+            <div class="soft-footer"><span class="stars">Sécurité</span><a class="btn-download" href="https://keepass.info/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="secu">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-user-secret"></i></div><div class="soft-title">Proton VPN</div></div>
+            <p class="soft-desc">Un service VPN pour protéger votre connexion.</p>
+            <div class="soft-footer"><span class="stars">Sécurité</span><a class="btn-download" href="https://protonvpn.com/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="secu">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-folder-closed"></i></div><div class="soft-title">VeraCrypt</div></div>
+            <p class="soft-desc">Chiffrez vos fichiers et vos disques.</p>
+            <div class="soft-footer"><span class="stars">Sécurité</span><a class="btn-download" href="https://veracrypt.fr/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="perf">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-temperature-half"></i></div><div class="soft-title">HWiNFO</div></div>
+            <p class="soft-desc">Surveillez les températures et les composants de votre PC.</p>
+            <div class="soft-footer"><span class="stars">Performance</span><a class="btn-download" href="https://www.hwinfo.com/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="perf">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-gauge-high"></i></div><div class="soft-title">MSI Afterburner</div></div>
+            <p class="soft-desc">Surveillez votre carte graphique et affichez vos FPS.</p>
+            <div class="soft-footer"><span class="stars">Performance</span><a class="btn-download" href="https://www.msi.com/Landing/afterburner" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="perf">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-microchip"></i></div><div class="soft-title">CPU-Z</div></div>
+            <p class="soft-desc">Consultez les caractéristiques de votre processeur et de votre mémoire.</p>
+            <div class="soft-footer"><span class="stars">Performance</span><a class="btn-download" href="https://www.cpuid.com/softwares/cpu-z.html" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="perf">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-fan"></i></div><div class="soft-title">Fan Control</div></div>
+            <p class="soft-desc">Contrôlez les ventilateurs compatibles de votre PC.</p>
+            <div class="soft-footer"><span class="stars">Performance</span><a class="btn-download" href="https://getfancontrol.com/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-file-zipper"></i></div><div class="soft-title">7-Zip</div></div>
+            <p class="soft-desc">Compressez et extrayez vos archives.</p>
+            <div class="soft-footer"><span class="stars">Utilitaire</span><a class="btn-download" href="https://www.7-zip.org/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-play"></i></div><div class="soft-title">VLC Media Player</div></div>
+            <p class="soft-desc">Un lecteur multimédia compatible avec de nombreux formats.</p>
+            <div class="soft-footer"><span class="stars">Utilitaire</span><a class="btn-download" href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-brands fa-discord"></i></div><div class="soft-title">Discord</div></div>
+            <p class="soft-desc">Discutez avec vos amis et vos communautés.</p>
+            <div class="soft-footer"><span class="stars">Communication</span><a class="btn-download" href="https://discord.com/download" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-brands fa-steam"></i></div><div class="soft-title">Steam</div></div>
+            <p class="soft-desc">Découvrez et téléchargez des jeux PC.</p>
+            <div class="soft-footer"><span class="stars">Gaming</span><a class="btn-download" href="https://store.steampowered.com/about/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-music"></i></div><div class="soft-title">Spotify</div></div>
+            <p class="soft-desc">Écoutez votre musique et vos podcasts.</p>
+            <div class="soft-footer"><span class="stars">Multimédia</span><a class="btn-download" href="https://www.spotify.com/download/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-video"></i></div><div class="soft-title">OBS Studio</div></div>
+            <p class="soft-desc">Enregistrez votre écran et réalisez vos streams.</p>
+            <div class="soft-footer"><span class="stars">Création</span><a class="btn-download" href="https://obsproject.com/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-palette"></i></div><div class="soft-title">Paint.NET</div></div>
+            <p class="soft-desc">Un éditeur d'images pour Windows.</p>
+            <div class="soft-footer"><span class="stars">Création</span><a class="btn-download" href="https://www.getpaint.net/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+        <article class="soft-card" data-category="all">
+            <div class="soft-header"><div class="soft-icon"><i class="fa-solid fa-envelope"></i></div><div class="soft-title">Thunderbird</div></div>
+            <p class="soft-desc">Un client de messagerie gratuit et open-source.</p>
+            <div class="soft-footer"><span class="stars">Utilitaire</span><a class="btn-download" href="https://www.thunderbird.net/" target="_blank" rel="noopener">Télécharger</a></div>
+        </article>
+
+    </div>
+</section>
+
+<!-- TUTORIELS -->
+<section id="page-tutoriels" class="page">
+    <div class="page-header">
+        <h1>Nos <span>Tutoriels</span></h1>
+        <p>Apprenez à maîtriser votre PC grâce à nos guides.</p>
+    </div>
+
+    <div class="tuto-grid">
+        <article class="tuto-card">
+            <div class="tuto-img"><i class="fa-solid fa-broom"></i></div>
+            <div class="tuto-content">
+                <span class="tuto-tag">Nettoyage</span>
+                <h3>Nettoyer son PC sous Windows 11</h3>
+                <p>Supprimez les fichiers inutiles et libérez de l'espace.</p>
+                <a href="#" class="tuto-link">Lire le tuto →</a>
+            </div>
+        </article>
+
+        <article class="tuto-card">
+            <div class="tuto-img"><i class="fa-solid fa-rocket"></i></div>
+            <div class="tuto-content">
+                <span class="tuto-tag">Performance</span>
+                <h3>Désactiver les programmes au démarrage</h3>
+                <p>Améliorez le démarrage de votre ordinateur.</p>
+                <a href="#" class="tuto-link">Lire le tuto →</a>
+            </div>
+        </article>
+
+        <article class="tuto-card">
+            <div class="tuto-img"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="tuto-content">
+                <span class="tuto-tag">Sécurité</span>
+                <h3>Créer une clé USB bootable</h3>
+                <p>Préparez une clé USB pour installer Windows.</p>
+                <a href="#" class="tuto-link">Lire le tuto →</a>
+            </div>
+        </article>
+
+        <article class="tuto-card">
+            <div class="tuto-img"><i class="fa-solid fa-gamepad"></i></div>
+            <div class="tuto-content">
+                <span class="tuto-tag">Gaming</span>
+                <h3>Optimiser Windows pour le jeu</h3>
+                <p>Découvrez les réglages utiles pour vos jeux.</p>
+                <a href="#" class="tuto-link">Lire le tuto →</a>
+            </div>
+        </article>
+
+        <article class="tuto-card">
+            <div class="tuto-img"><i class="fa-solid fa-microchip"></i></div>
+            <div class="tuto-content">
+                <span class="tuto-tag">Matériel</span>
+                <h3>Changer sa pâte thermique</h3>
+                <p>Apprenez à entretenir le refroidissement de votre processeur.</p>
+                <a href="#" class="tuto-link">Lire le tuto →</a>
+            </div>
+        </article>
+
+        <article class="tuto-card">
+            <div class="tuto-img"><i class="fa-solid fa-wifi"></i></div>
+            <div class="tuto-content">
+                <span class="tuto-tag">Réseau</span>
+                <h3>Améliorer sa connexion Wi-Fi</h3>
+                <p>Quelques astuces pour améliorer votre connexion.</p>
+                <a href="#" class="tuto-link">Lire le tuto →</a>
+            </div>
+        </article>
+    </div>
+</section>
+</main>
+
+<!-- DISCORD -->
+<section class="discord-banner">
+    <div class="discord-content">
+        <div class="discord-text">
+            <h2><i class="fa-brands fa-discord" style="color:#5865F2"></i> Rejoignez la communauté Nova</h2>
+            <p>Besoin d'aide pour optimiser votre PC ? Rejoignez notre serveur Discord.</p>
+        </div>
+        <a href="https://discord.gg/9ZK3MFvuC6" target="_blank" rel="noopener" class="btn-join">
+            Rejoindre le serveur <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <a href="#" class="logo" onclick="showPage('accueil');return false;">
+            <div class="logo-icon">N</div>
+            <div class="logo-text">
+                <span>Nova</span>
+                <span>Astuces PC</span>
+            </div>
+        </a>
+
+        <div class="footer-links">
+            <a href="#">Mentions légales</a>
+            <a href="#">Contact</a>
+            <a href="#">À propos</a>
+        </div>
+
+        <p class="footer-text">
+            © <span id="currentYear">2026</span> Nova Astuces PC. Tous droits réservés.
+        </p>
+    </div>
+</footer>
+
+<!-- SUPABASE : bibliothèque officielle -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// ==========================================
+// NOVA - CONFIGURATION SUPABASE
+// ==========================================
+
+const SUPABASE_URL = "https://khkzzoxiactsmrvhnizs.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4y7ypvGM2MZlM5MMQma7BQ_1x2j6rlw";
+
+if (!window.supabase) {
+    alert("Impossible de charger Supabase. Vérifie ta connexion Internet.");
+}
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const page = document.getElementById("page-" + pageId);
+
+    if (page) page.classList.add("active");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ==========================================
+// FILTRE LOGICIELS
+// ==========================================
+
+function filterSoft(category, button) {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".soft-card").forEach(card => {
+        const cardCategory = card.dataset.category;
+
+        card.style.display =
+            category === "all" ||
+            cardCategory === category ||
+            cardCategory === "all"
+                ? "flex"
+                : "none";
+    });
+}
+
+// ==========================================
+// RECHERCHE
+// ==========================================
+
+function searchSoftware() {
+    const search = document.getElementById("homeSearch").value.trim().toLowerCase();
+
+    showPage("logiciels");
+
+    document.querySelectorAll(".soft-card").forEach(card => {
+        const content = card.textContent.toLowerCase();
+        card.style.display = content.includes(search) ? "flex" : "none";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+}
+
+document.getElementById("homeSearch").addEventListener("keydown", event => {
+    if (event.key === "Enter") searchSoftware();
+});
+
+// ==========================================
+// AUTHENTIFICATION NOVA
+// ==========================================
+
+let authMode = "login";
+let currentUser = null;
+
+const overlay = document.getElementById("authOverlay");
+const authForm = document.getElementById("authForm");
+const authMessage = document.getElementById("authMessage");
+
+function showAuthMessage(message, type = "") {
+    authMessage.textContent = message;
+    authMessage.className = type;
+}
+
+function openAuth() {
+    overlay.classList.add("open");
+    showAuthMessage("");
+}
+
+function closeAuth() {
+    overlay.classList.remove("open");
+}
+
+overlay.addEventListener("click", event => {
+    if (event.target === overlay) closeAuth();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeAuth();
+});
+
+function setAuthMode(mode) {
+    authMode = mode;
+
+    const signup = mode === "signup";
+
+    document.getElementById("authTitle").textContent =
+        signup ? "Créer ton compte NOVA" : "Bienvenue sur NOVA";
+
+    document.getElementById("authSubtitle").textContent =
+        signup
+        ? "Rejoins la communauté NOVA."
+        : "Connecte-toi à ton compte NOVA.";
+
+    document.getElementById("authSubmit").textContent =
+        signup ? "Créer mon compte" : "Se connecter";
+
+    document.getElementById("authPassword").autocomplete =
+        signup ? "new-password" : "current-password";
+
+    document.getElementById("authSwitch").innerHTML = signup
+        ? `Déjà un compte ? <button type="button" onclick="setAuthMode('login')">Se connecter</button>`
+        : `Pas encore de compte ? <button type="button" onclick="setAuthMode('signup')">Créer un compte</button>`;
+
+    showAuthMessage("");
+}
+
+// ==========================================
+// INSCRIPTION ET CONNEXION
+// ==========================================
+
+authForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const submit = document.getElementById("authSubmit");
+
+    submit.disabled = true;
+    showAuthMessage("Connexion à NOVA en cours...");
+
+    try {
+        let result;
+
+        if (authMode === "signup") {
+            result = await supabaseClient.auth.signUp({
+                email,
+                password,
+                options: {
+                    emailRedirectTo: window.location.origin
+                }
+            });
+        } else {
+            result = await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
+        }
+
+        if (result.error) throw result.error;
+
+        if (authMode === "signup") {
+            if (result.data.session) {
+                currentUser = result.data.user;
+                updateAuthButton(currentUser);
+                closeAuth();
+                authForm.reset();
+            } else {
+                showAuthMessage(
+                    "Compte créé ! Consulte tes e-mails pour confirmer ton adresse.",
+                    "success"
+                );
+            }
+        } else {
+            currentUser = result.data.user;
+            updateAuthButton(currentUser);
+            showAuthMessage("Connexion réussie !", "success");
+            authForm.reset();
+            closeAuth();
+        }
+
+    } catch (error) {
+        console.error("Erreur NOVA :", error);
+        showAuthMessage("Erreur : " + error.message, "error");
+    } finally {
+        submit.disabled = false;
+    }
+});
+
+// ==========================================
+// COMPTE UTILISATEUR
+// ==========================================
+
+function updateAuthButton(user) {
+    const button = document.getElementById("authButton");
+
+    if (user) {
+        button.innerHTML = '<i class="fa-solid fa-user-check"></i> Mon compte';
+        button.onclick = showAccount;
+    } else {
+        button.innerHTML = '<i class="fa-solid fa-user"></i> Se connecter';
+        button.onclick = openAuth;
+    }
+}
+
+async function showAccount() {
+    if (!currentUser) return;
+
+    const logout = confirm(
+        "Connecté avec : " + currentUser.email +
+        "\n\nVeux-tu te déconnecter de ton compte NOVA ?"
+    );
+
+    if (!logout) return;
+
+    const {error} = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Erreur de déconnexion : " + error.message);
+        return;
+    }
+
+    currentUser = null;
+    updateAuthButton(null);
+    alert("Tu es maintenant déconnecté de NOVA.");
+}
+
+// ==========================================
+// RESTAURATION DE LA SESSION
+// ==========================================
+
+async function initializeNovaAuth() {
+    const {data, error} = await supabaseClient.auth.getSession();
+
+    if (error) {
+        console.error("Erreur de session :", error.message);
+        return;
+    }
+
+    currentUser = data.session?.user ?? null;
+    updateAuthButton(currentUser);
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+        currentUser = session?.user ?? null;
+        updateAuthButton(currentUser);
+    });
+}
+
+initializeNovaAuth();
+
+// ==========================================
+// NEIGE
+// ==========================================
+
+const canvas = document.getElementById("snow-canvas");
+const ctx = canvas.getContext("2d");
+
+let snowflakes = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+for (let i = 0; i < 100; i++) {
+    snowflakes.push({
+        x:Math.random() * window.innerWidth,
+        y:Math.random() * window.innerHeight,
+        radius:Math.random() * 2 + 1,
+        speedY:Math.random() * 1 + .5,
+        speedX:Math.random() * .5 - .25,
+        opacity:Math.random() * .5 + .3
+    });
+}
+
+function drawSnow() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    snowflakes.forEach(flake => {
+        ctx.beginPath();
+        ctx.arc(flake.x,flake.y,flake.radius,0,Math.PI*2);
+        ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+        ctx.fill();
+
+        flake.y += flake.speedY;
+        flake.x += flake.speedX;
+
+        if (flake.y > canvas.height) {
+            flake.y = -10;
+            flake.x = Math.random() * canvas.width;
+        }
+
+        if (flake.x > canvas.width) flake.x = 0;
+        if (flake.x < 0) flake.x = canvas.width;
+    });
+
+    requestAnimationFrame(drawSnow);
+}
+
+drawSnow();
+
+// ==========================================
+// FINITIONS
+// ==========================================
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        const loader = document.getElementById("loader");
+        loader.style.opacity = "0";
+
+        setTimeout(() => {
+            loader.style.display = "none";
+        }, 600);
+    }, 1000);
+});
+</script>
+
+</body>
+</html>
